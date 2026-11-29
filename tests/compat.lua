@@ -3,9 +3,12 @@ local core = assert(arg[1], "pass the flash-any.nvim checkout path")
 vim.opt.runtimepath:prepend(core)
 vim.opt.runtimepath:prepend(vim.uv.cwd())
 
-local factory, version = require("flash-any.factory").load("wubi86")
-assert(type(version) == "number" and version > 0, "bundled dictionary needs a cache version")
-assert(factory().codetable == "wubi86")
+local source_module = require("flash-any.factory").load("wubi86")
+assert(
+	type(source_module.version) == "number" and source_module.version > 0,
+	"bundled dictionary needs a cache version"
+)
+assert(source_module.build({}).codetable == "wubi86")
 local source = require("flash-any.source").load("wubi86")
 assert(vim.tbl_contains(source.data["中"], "khk"))
 assert(vim.tbl_contains(source.data["文"], "yygy"))

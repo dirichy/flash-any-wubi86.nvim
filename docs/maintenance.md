@@ -27,12 +27,12 @@ additional loading code. Verify data provenance and licenses before publication.
 工作流只读取 demo.lua，不再重复覆盖码表和匹配模式；修改模式时同步工厂与 demo.lua。
 专有配置留在各 source 工厂；纯码表无需额外加载逻辑。发布前核实数据来源与许可。
 
-The source module returns `factory, version` (currently `1`). Bump the version in
+The source module returns `{ version = 1, build = function(opts) ... end }`. Bump the version in
 `lua/flash-any/sources/wubi86.lua` whenever bundled data or build behavior changes:
 the core uses it to invalidate dictionary caches instead of scanning package files.
 Restart Neovim after updating the module; use `require("flash-any").rebuild()` to
 force a rebuild after manual dictionary edits.
-source 模块返回 `工厂函数, 版本号`（当前为 `1`）。修改内置码表或构建行为时，
+source 模块返回包含 `version = 1` 和 `build(opts)` 的表。修改内置码表或构建行为时，
 同步递增版本号；核心据此使缓存失效，不再扫描包内文件。更新模块后重启 Neovim；
 手工改表后可调用 `require("flash-any").rebuild()` 强制重建。
 
